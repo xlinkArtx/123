@@ -1,8 +1,7 @@
-# LinkArt, landing page
+# linkArt, landing page
+Site estático (HTML, CSS, JS, sem dependências). Publique na raiz do repositório GitHub Pages.
 
-Site estático (HTML, CSS, JavaScript, sem dependências). Abra `index.html` ou publique na Vercel/GitHub Pages.
-
-- `js/data.js`: contactos, cartões 3D, cartazes e portefólio. Para adicionar um trabalho, copie a imagem para `assets/<pasta>/` e acrescente uma linha em `portfolio`.
-- Instagram e Facebook: preencha `instagram` e `facebook` em `js/data.js` (os botões ficam inactivos enquanto estiverem vazios).
-- WhatsApp: 87 726 4329. E-mail: dariocarlos517@gmail.com (retirados do cartão linkArt).
-- Imagens: versões WebP optimizadas (até 1800 px) dos ficheiros originais.
+- `js/data.js`: contactos, redes sociais, cartões, cartazes, portefólio e `cvCount`.
+- **CVs:** estão `assets/cvs/modelo-01..04.webp`. Para os 60 modelos: `python3 tools/preparar_cvs.py pasta_dos_pdfs` e depois `cvCount: 60` em `data.js`.
+- **Pré-visualização do link:** `assets/og/og-image.jpg` (1200x630). O WhatsApp guarda a pré-visualização em cache; para forçar a actualização, partilhe o link com `?v=2` no fim.
+- **Protecção:** CVs são mostrados como imagem de média resolução com marca d'água; bloqueados clique direito, arrastar, copiar e imprimir. Não impede capturas de ecrã.
