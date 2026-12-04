@@ -11,7 +11,10 @@ const coarse = matchMedia('(pointer: coarse)').matches;
 /* ---------- Lightbox ---------- */
 const lb = { el: $('#lb'), img: $('#lbImg'), cap: $('#lbCap'), list: [], i: 0, from: null };
 lb.open = (list, i, from) => { lb.list = list; lb.i = i; lb.from = from || document.activeElement; lb.show(); lb.el.hidden = false; document.body.style.overflow = 'hidden'; $('#lbX').focus(); };
-lb.show = () => { const it = lb.list[lb.i]; lb.img.src = it.s; lb.img.alt = it.t; lb.cap.textContent = it.t; };
+const pd = document.createElement('div'); pd.className = 'lbimg'; pd.hidden = true; lb.img.after(pd);
+lb.show = () => { const it = lb.list[lb.i]; lb.cap.textContent = it.t;
+  if (it.p) { lb.img.hidden = true; pd.hidden = false; pd.style.backgroundImage = `url(${it.s})`; pd.setAttribute('role', 'img'); pd.setAttribute('aria-label', it.t); }
+  else { pd.hidden = true; lb.img.hidden = false; lb.img.src = it.s; lb.img.alt = it.t; } };
 lb.go = d => { lb.i = (lb.i + d + lb.list.length) % lb.list.length; lb.show(); };
 lb.close = () => { lb.el.hidden = true; document.body.style.overflow = ''; lb.from && lb.from.focus && lb.from.focus(); };
 $('#lbX').onclick = lb.close; $('#lbP').onclick = () => lb.go(-1); $('#lbN').onclick = () => lb.go(1);
@@ -45,44 +48,29 @@ if (!reduced && !coarse) {
   h.addEventListener('pointerleave', () => scene.style.transform = '');
 }
 
-/* ---------- Cartões 3D com scroll ---------- */
-const sec = $('#cartoes'), cstage = $('#cardStage'), cap = $('#cardCaption'), dots = $('#cardDots');
+/* ---------- Cartão 3D: desce com o scroll, vai de um lado ao outro e roda 360º ---------- */
+const sec = $('#cartoes'), card = $('#card3d'), shadow = $('#cardShadow'), cF = $('#cFront'), cB = $('#cBack'), cap = $('#cardCaption'), dots = $('#cardDots');
 const N = D.cards.length; sec.style.setProperty('--n', N);
-const cardEls = D.cards.map((c, i) => {
-  const el = mk('div', 'card3d'); el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Cartão ' + c.nome + ', frente e verso');
-  el.appendChild(mk('div', 'shadow'));
-  for (let k = 0; k < 6; k++) { const e = mk('div', 'edge'); e.style.transform = `translateZ(${-2 + k * .8}px)`; el.appendChild(e); }
-  const f = mk('div', 'face front'), b = mk('div', 'face back');
-  f.innerHTML = `<img src="${c.frente}" alt="" ${i ? 'loading="lazy"' : ''}>`; b.innerHTML = `<img src="${c.verso}" alt="" loading="lazy">`;
-  el.append(f, b); cstage.appendChild(el); dots.appendChild(mk('i')); return el;
-});
-let flipped = {};
-if (reduced) cardEls.forEach((el, i) => { el.style.cursor = 'pointer'; el.tabIndex = 0;
-  const t = () => { flipped[i] = !flipped[i]; el.style.transform = flipped[i] ? 'rotateY(180deg)' : ''; el.style.transition = 'transform .001s'; };
-  el.onclick = t; el.onkeydown = e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), t()); cap.textContent = 'Toque num cartão para ver o verso.'; });
-let cardTick = false, lastActive = -1;
-function renderCards() {
-  cardTick = false; const r = sec.getBoundingClientRect(), vh = innerHeight;
-  const Pg = clamp(-r.top / (vh * 1.05), 0, N - .0001) , narrow = innerWidth < 700, span = narrow ? 70 : 62;
-  let active = 0;
-  cardEls.forEach((el, i) => {
-    const u = Pg - i, last = i === N - 1; let x = 0, a = -16, o = 1, y = 0, s = 1;
-    if (u < -.5) o = 0;
-    else if (u < 0) { const e = -u / .5; x = e * span; a = -16 - e * 55; o = 1 - e; s = 1 - e * .12; }
-    else {
-      const f = ss((u - .12) / .4); a = -16 + 180 * f + 8 * u; y = Math.sin(f * Math.PI) * -3; s = 1 + Math.sin(f * Math.PI) * .05;
-      if (!last && u > .62) { const ex = (u - .62) / .38; x = -ex * span; a += ex * 28; o = 1 - ex; s *= 1 - ex * .1; }
-    }
-    if (u > 1) o = 0;
-    if (o > .5 && u >= -.2) active = i;
-    el.style.opacity = o; el.style.visibility = o <= .01 ? 'hidden' : 'visible';
-    el.style.transform = `translate3d(${x}vw,${y}%,0) rotateX(${8 - Math.abs(Math.sin((a * Math.PI) / 180)) * 6}deg) rotateY(${a}deg) scale(${s})`;
-    el.style.zIndex = Math.round(o * 10 + (u >= 0 ? 1 : 0));
-  });
-  if (active !== lastActive) { lastActive = active; const c = D.cards[active];
-    cap.innerHTML = `<strong>${c.nome}</strong><br>${c.papel}`; [...dots.children].forEach((d, k) => d.classList.toggle('on', k === active)); }
+D.cards.forEach(c => { new Image().src = c.frente; new Image().src = c.verso; });
+if (reduced) { sec.classList.add('static'); const st = $('#cardStage'); st.innerHTML = '';
+  D.cards.forEach(c => st.insertAdjacentHTML('beforeend', `<img class="scard" src="${c.frente}" alt="${c.nome}, frente" loading="lazy"><img class="scard" src="${c.verso}" alt="${c.nome}, verso" loading="lazy">`)); }
+else {
+  D.cards.forEach(() => dots.appendChild(mk('i')));
+  let tick = false, lf = -1, lb2 = -1, la = -1;
+  const render = () => { tick = false;
+    const r = sec.getBoundingClientRect(), vh = innerHeight, vw = innerWidth, cw = card.offsetWidth;
+    const p = clamp(-r.top / Math.max(1, r.height - vh)), s = p * (N - 1), th = s * 360;
+    const A = Math.max(0, Math.min(vw * .3, (vw - cw) / 2 - 22)), w = Math.sin(Math.PI * s);
+    const x = A * w, y = (-.03 + .10 * p) * vh, sc = 1 + .05 * Math.abs(w);
+    card.style.transform = `translate3d(${x}px,${y}px,0) rotateZ(${-6 * w}deg) rotateX(${5 * w}deg) rotateY(${th}deg) scale(${sc})`;
+    shadow.style.transform = `translate(${x}px,${y + cw * .2587 + 26}px) scaleX(${1 - .25 * Math.abs(w)})`;
+    const fi = clamp(Math.floor((th + 90) / 360), 0, N - 1), bi = clamp(Math.floor((th - 90) / 360), 0, N - 1);
+    if (fi !== lf) { lf = fi; cF.src = D.cards[fi].frente; } if (bi !== lb2) { lb2 = bi; cB.src = D.cards[bi].verso; }
+    const act = clamp(Math.round(s), 0, N - 1);
+    if (act !== la) { la = act; const c = D.cards[act]; cap.innerHTML = `<strong>${c.nome}</strong><br>${c.papel}`; [...dots.children].forEach((d, k) => d.classList.toggle('on', k === act)); } };
+  const req = () => { if (!tick) { tick = true; requestAnimationFrame(render); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); render();
 }
-if (!reduced) { const req = () => { if (!cardTick) { cardTick = true; requestAnimationFrame(renderCards); } }; addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); renderCards(); }
 
 /* ---------- Faixa de mockups ---------- */
 const strip = $('#strip');
@@ -94,26 +82,16 @@ strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') retu
 addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - startX; if (Math.abs(dx) > 5) { moved = true; strip.classList.add('drag'); } strip.scrollLeft = startL - dx; });
 addEventListener('pointerup', () => { if (!down) return; down = false; strip.classList.remove('drag'); setTimeout(() => moved = false, 0); });
 
-/* ---------- Exposição de cartazes (carrossel 3D) ---------- */
-const flow = $('#flow'), track = $('#flowTrack'), fcap = $('#flowCap'); let fi = 3;
-const fls = D.posters.map((p, i) => { const b = mk('button', 'fl', `<img src="${p.s}" alt="${p.t}" draggable="false" ${i > 4 ? 'loading="lazy"' : ''}>`);
-  b.addEventListener('click', () => { if (fmoved) return; i === fi ? lb.open(D.posters, i, b) : (fi = i, flowRender()); }); track.appendChild(b); return b; });
-function flowRender() {
-  const W = flow.clientWidth, step = W < 700 ? W * .3 : W * .2;
-  fls.forEach((b, i) => { const o = i - fi, a = Math.abs(o), side = clamp(o, -1, 1);
-    b.style.transform = `translate(-50%,-50%) translateX(${o * step + side * (W < 700 ? W * .17 : W * .09)}px) translateZ(${-a * 170}px) rotateY(${-side * 46}deg) scale(${a ? 1 : 1.06})`;
-    b.style.opacity = a > 3 ? 0 : 1; b.style.filter = a ? `brightness(${1 - Math.min(a, 3) * .2})` : 'none'; b.style.zIndex = 20 - a; b.style.pointerEvents = a > 3 ? 'none' : 'auto'; b.tabIndex = a === 0 ? 0 : -1; });
-  fcap.textContent = D.posters[fi].t + '  ·  ' + (fi + 1) + '/' + D.posters.length;
-}
-const fgo = d => { fi = clamp(fi + d, 0, fls.length - 1); flowRender(); };
+/* ---------- Cartazes: carrossel plano, proporção original ---------- */
+const track = $('#flowTrack'), fcap = $('#flowCap'); let fi = 0;
+const dim = s => { const d = (window.DIMS || {})[s]; return d ? `width="${d[0]}" height="${d[1]}"` : ''; };
+const fls = D.posters.map((p, i) => { const b = mk('button', 'fl', `<img src="${p.s}" alt="${p.t}" ${dim(p.s)} draggable="false" ${i > 2 ? 'loading="lazy"' : ''}>`); b.onclick = () => lb.open(D.posters, i, b); track.appendChild(b); return b; });
+const fmark = () => { const c = track.scrollLeft + track.clientWidth / 2; let best = 0, bd = 1e9; fls.forEach((b, i) => { const d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - c); if (d < bd) { bd = d; best = i; } });
+  fi = best; fls.forEach((b, i) => b.classList.toggle('on', i === fi)); fcap.textContent = D.posters[fi].t + '  ·  ' + (fi + 1) + '/' + D.posters.length; };
+track.addEventListener('scroll', () => requestAnimationFrame(fmark), { passive: true }); addEventListener('resize', fmark); fmark();
+const fgo = d => fls[clamp(fi + d, 0, fls.length - 1)].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
 $('#flowPrev').onclick = () => fgo(-1); $('#flowNext').onclick = () => fgo(1);
-flow.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') fgo(-1); if (e.key === 'ArrowRight') fgo(1); });
-let fdown = false, fx = 0, fmoved = false;
-flow.addEventListener('pointerdown', e => { fdown = true; fmoved = false; fx = e.clientX; });
-addEventListener('pointermove', e => { if (!fdown) return; const dx = e.clientX - fx; if (Math.abs(dx) > 70) { fmoved = true; fgo(dx < 0 ? 1 : -1); fx = e.clientX; } });
-addEventListener('pointerup', () => { fdown = false; setTimeout(() => fmoved = false, 0); });
-let wlock = 0; flow.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Date.now() - wlock > 350) { wlock = Date.now(); fgo(e.deltaX > 0 ? 1 : -1); e.preventDefault(); } }, { passive: false });
-flowRender(); addEventListener('resize', flowRender);
+track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') fgo(-1); if (e.key === 'ArrowRight') fgo(1); });
 
 /* ---------- Leque EmpregaLar ---------- */
 const fan = $('#fan');
@@ -126,7 +104,7 @@ else fan.style.setProperty('--p', 1);
 const filters = $('#filters'), grid = $('#grid'); let cat = 'todos';
 function renderGrid() {
   const list = D.portfolio.filter(x => cat === 'todos' || x.c === cat); grid.innerHTML = '';
-  list.forEach((it, i) => { const b = mk('button', 'item', `<img src="${it.s}" alt="${it.t}" loading="lazy" decoding="async"><span>${it.t}</span>`); b.style.animationDelay = Math.min(i, 12) * 35 + 'ms'; b.onclick = () => lb.open(list, i, b); grid.appendChild(b); });
+  list.forEach((it, i) => { const b = mk('button', 'item', `<img src="${it.s}" alt="${it.t}" ${dim(it.s)} loading="lazy" decoding="async" draggable="false"><span>${it.t}</span>`); b.style.animationDelay = Math.min(i, 12) * 35 + 'ms'; b.onclick = () => lb.open(list, i, b); grid.appendChild(b); });
 }
 D.categorias.forEach(c => { const n = c.id === 'todos' ? D.portfolio.length : D.portfolio.filter(x => x.c === c.id).length; if (!n) return;
   const b = mk('button', '', c.nome); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', c.id === cat);
@@ -159,6 +137,7 @@ const msgBase = 'Olá LinkArt! ';
 const L = $('#contactLinks');
 L.innerHTML = `<li><a class="wa" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msgBase + 'Gostaria de pedir um orçamento.')}" target="_blank" rel="noopener">WhatsApp, ${C.whatsappLabel}</a></li>
 <li><a href="mailto:${C.email}">${C.email}</a></li>
+<li><a href="${C.tiktok}" target="_blank" rel="noopener">TikTok</a></li>
 <li>${C.instagram ? `<a href="${C.instagram}" target="_blank" rel="noopener">Instagram</a>` : '<span class="off" aria-disabled="true" title="Por preencher em js/data.js">Instagram (em breve)</span>'}</li>
 <li>${C.facebook ? `<a href="${C.facebook}" target="_blank" rel="noopener">Facebook</a>` : '<span class="off" aria-disabled="true" title="Por preencher em js/data.js">Facebook (em breve)</span>'}</li>`;
 $('#quote').addEventListener('submit', e => { e.preventDefault(); const f = e.target, n = f.nome.value.trim(); if (!n) { f.nome.focus(); f.nome.style.borderColor = '#ff6b6b'; return; }
@@ -170,4 +149,18 @@ if (!reduced && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.sec-head,.svc,.about-in>*,.contact-in>*,.fan-wrap h3').forEach((e, i) => { e.classList.add('rv'); e.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(e); });
 }
+/* ---------- CVs (protegidos) ---------- */
+const cvG = $('#cvGrid'), cvs = Array.from({ length: C.cvCount || 0 }, (_, i) => { const n = String(i + 1).padStart(2, '0'); return { t: 'Modelo ' + n, s: `assets/cvs/modelo-${n}.webp`, p: 1 }; });
+let shown = 0;
+const moreCv = () => { cvs.slice(shown, shown + 8).forEach((m, k) => { const i = shown + k, b = mk('button', 'cv protect', `<span>${m.t}</span>`); b.type = 'button'; b.style.backgroundImage = `url(${m.s})`; b.setAttribute('aria-label', 'Ver ' + m.t); b.onclick = () => lb.open(cvs, i, b); cvG.appendChild(b); });
+  shown = Math.min(cvs.length, shown + 8); $('#cvMore').hidden = shown >= cvs.length; };
+$('#cvMore').onclick = moreCv; moreCv();
+$('#cvAsk').href = `https://wa.me/${C.whatsapp}?text=` + encodeURIComponent(msgBase + 'Gostaria de pedir um CV profissional.'); $('#cvAsk').target = '_blank'; $('#cvAsk').rel = 'noopener';
+$('#waFloat').href = `https://wa.me/${C.whatsapp}?text=` + encodeURIComponent(msgBase + 'Gostaria de pedir um orçamento.');
+
+/* ---------- Protecção contra cópia casual (não impede capturas de ecrã) ---------- */
+const typing = () => /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
+['contextmenu', 'dragstart'].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest && !e.target.closest('input,textarea,select') && e.target.closest('img,.protect,.lb,.fl,.item,.tile,.card3d')) e.preventDefault(); }));
+['copy', 'cut'].forEach(ev => document.addEventListener(ev, e => { if (!typing()) e.preventDefault(); }));
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && 'spuc'.includes(e.key.toLowerCase()) && !typing()) e.preventDefault(); });
 })();

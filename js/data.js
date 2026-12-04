@@ -5,8 +5,11 @@ window.LINKART = {
     whatsappLabel: "87 726 4329",
     email: "dariocarlos517@gmail.com",
     local: "Xai-Xai, Moçambique",
-    instagram: "",                       // preencher: https://instagram.com/...
-    facebook: ""                         // preencher: https://facebook.com/...
+    instagram: "https://www.instagram.com/dario_carlos_0",
+    tiktok: "https://vm.tiktok.com/ZS95StevCKHhr-inaMT/",
+    site: "https://xlinkartx.github.io/123/",
+    cvCount: 4,                          // mude para 60 quando juntar modelo-05.webp ... modelo-60.webp em assets/cvs/
+    facebook: ""
   },
   /* Cartões 3D: frente e verso reais */
   cards: [
