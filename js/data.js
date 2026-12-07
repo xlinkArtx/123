@@ -23,7 +23,8 @@ window.LINKART = {
     { t: "Cartão C.Studio", s: "assets/cartoes/mockup-cstudio.webp" },
     { t: "Cartão AutoGui", s: "assets/cartoes/mockup-autogui.webp" },
     { t: "Cartão Daniel Vaz", s: "assets/cartoes/mockup-danielvaz.webp" },
-    { t: "Crachá JLC Estaleiro e Serviços", s: "assets/cartoes/cracha-jlc.webp" }
+    { t: "Crachá JLC Estaleiro e Serviços", s: "assets/cartoes/cracha-jlc.webp" },
+    { t: "Escaneia. Liga. Fecha negócio.", s: "assets/campanha/v3-escaneia-liga-fecha.webp" }
   ],
   /* Exposição de cartazes (carrossel 3D) */
   posters: [
@@ -35,7 +36,33 @@ window.LINKART = {
     { t: "AutoGui, pickup à venda", s: "assets/cartazes/autogui-pickup.webp" },
     { t: "Bebidas geladas", s: "assets/cartazes/bebidas-geladas.webp" },
     { t: "Especiarias e temperos", s: "assets/cartazes/especiarias-temperos.webp" },
-    { t: "linkArt, a tua marca merece brilhar", s: "assets/cartazes/linkart-poster.webp" }
+    { t: "linkArt, a tua marca merece brilhar", s: "assets/cartazes/linkart-poster.webp" },
+    { t: "linkArt, nova marca, novos clientes", s: "assets/campanha/v4-nova-marca.webp" },
+    { t: "linkArt, Dezembro é tempo de ligar a tua marca", s: "assets/campanha/v3-dezembro-ligar-marca.webp" },
+    { t: "linkArt, o teu cartaz faz parar ou passar?", s: "assets/campanha/cartaz-faz-parar-ou-passar.webp" },
+    { t: "linkArt, não é só cartão", s: "assets/campanha/nao-e-so-cartao.webp" }
+  ],
+  /* Carrossel "Cartaz que vende" (5 slides) */
+  slides: [
+    { t: "Slide 1: o teu cartaz faz parar ou passar?", s: "assets/carrossel/slide-1-faz-parar-ou-passar.webp" },
+    { t: "Slide 2: cartaz fraco, cliente que passa", s: "assets/carrossel/slide-2-cartaz-fraco.webp" },
+    { t: "Slide 3: 3 regras de um cartaz que vende", s: "assets/carrossel/slide-3-tres-regras.webp" },
+    { t: "Slide 4: cartazes que já fizemos", s: "assets/carrossel/slide-4-cartazes-que-ja-fizemos.webp" },
+    { t: "Slide 5: pede já o teu cartaz", s: "assets/carrossel/slide-5-pede-ja.webp" }
+  ],
+  /* Vídeos. cliente: deixar "" se não houver autorização para mostrar o nome */
+  videos: [
+    { t: "Anúncio para pizzaria", d: "12 segundos para abrir o apetite.", src: "assets/video/anuncio-pizzaria.mp4", poster: "assets/video/anuncio-pizzaria-poster.webp", audio: true, cliente: "" },
+    { t: "Site-catálogo com encomenda no WhatsApp", d: "O cliente escolhe o tamanho e a mensagem segue já escrita.", src: "assets/video/site-catalogo-whatsapp.mp4", poster: "assets/video/site-catalogo-whatsapp-poster.webp", audio: true, cliente: "" },
+    { t: "Cartão digital", d: "Contactos e QR code num só toque.", src: "assets/video/cartao-digital-demo.mp4", poster: "assets/video/cartao-digital-demo-poster.webp", audio: false, cliente: "" }
+  ],
+  /* Cenas do hero */
+  cenas: [
+    { id: "cartoes", dock: "Cartões", bg: "#0A1E5C", theme: "dark", ac: "#FF5A12" },
+    { id: "cartazes", dock: "Cartazes", bg: "#FF5A12", theme: "orange", ac: "#FFFFFF" },
+    { id: "logotipos", dock: "Logótipos", bg: "#FFF3E2", theme: "light", ac: "#FF5A12" },
+    { id: "dezembro", dock: "Dezembro", bg: "#5A1650", theme: "violet", ac: "#FFB36B" },
+    { id: "video", dock: "Vídeo", bg: "#05060A", theme: "dark", ac: "#FF5A12" }
   ],
   /* Série EmpregaLar (leque sobreposto) */
   fan: ["motorista","jardineiros","baba","cozinheiras","enfermagem"].map(n => ({ t: "EmpregaLar, " + n, s: "assets/social/empregalar-" + n + ".webp" })),
@@ -45,7 +72,9 @@ window.LINKART = {
     { id: "cartazes", nome: "Cartazes" },
     { id: "social", nome: "Redes sociais" },
     { id: "convites", nome: "Convites e certificados" },
-    { id: "logotipos", nome: "Logótipos" }
+    { id: "logotipos", nome: "Logótipos" },
+    { id: "campanhas", nome: "Campanhas" },
+    { id: "video", nome: "Vídeo" }
   ],
   portfolio: [
     ...["linkart:linkArt","cstudio:C.Studio","autogui:AutoGui","danielvaz:Daniel Vaz"].map(x => { const [k,n]=x.split(":"); return { c:"cartoes", t:"Cartão de visita "+n, s:`assets/cartoes/mockup-${k}.webp` }; }),
@@ -72,7 +101,18 @@ window.LINKART = {
     { c:"logotipos", t:"linkArt", s:"assets/logotipos/linkart.webp" },
     { c:"logotipos", t:"AutoGui", s:"assets/logotipos/autogui.webp" },
     { c:"logotipos", t:"JLC Estaleiro e Serviços", s:"assets/logotipos/jlc.webp" },
-    { c:"logotipos", t:"Sócrates Services", s:"assets/logotipos/socrates-services.webp" }
+    { c:"logotipos", t:"Sócrates Services", s:"assets/logotipos/socrates-services.webp" },
+    { c:"campanhas", t:"Dezembro é tempo de ligar a tua marca", s:"assets/campanha/dezembro-hello.webp" },
+    { c:"campanhas", t:"Nova marca, novos clientes", s:"assets/campanha/v4-nova-marca.webp" },
+    { c:"campanhas", t:"Escaneia. Liga. Fecha negócio.", s:"assets/campanha/v3-escaneia-liga-fecha.webp" },
+    { c:"campanhas", t:"A tua marca merece brilhar", s:"assets/campanha/v3-marca-merece-brilhar.webp" },
+    { c:"campanhas", t:"Dezembro, grelha de trabalhos", s:"assets/campanha/v3-dezembro-ligar-marca.webp" },
+    { c:"campanhas", t:"O teu cartaz faz parar ou passar?", s:"assets/campanha/cartaz-faz-parar-ou-passar.webp" },
+    { c:"campanhas", t:"Não é só cartão", s:"assets/campanha/nao-e-so-cartao.webp" },
+    ...[["slide-1-faz-parar-ou-passar","Cartaz que vende, 1/5"],["slide-2-cartaz-fraco","Cartaz que vende, 2/5"],["slide-3-tres-regras","Cartaz que vende, 3/5"],["slide-4-cartazes-que-ja-fizemos","Cartaz que vende, 4/5"],["slide-5-pede-ja","Cartaz que vende, 5/5"]].map(x => ({ c:"social", t:x[1], s:`assets/carrossel/${x[0]}.webp` })),
+    { c:"video", t:"Anúncio para pizzaria", s:"assets/video/anuncio-pizzaria-poster.webp", v:"assets/video/anuncio-pizzaria.mp4" },
+    { c:"video", t:"Site-catálogo com encomenda no WhatsApp", s:"assets/video/site-catalogo-whatsapp-poster.webp", v:"assets/video/site-catalogo-whatsapp.mp4" },
+    { c:"video", t:"Cartão digital", s:"assets/video/cartao-digital-demo-poster.webp", v:"assets/video/cartao-digital-demo.mp4" }
   ],
   marcas: [
     { t:"Decisões", s:"assets/logotipos/decisoes.webp" },
