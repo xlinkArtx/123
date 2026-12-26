@@ -7,13 +7,13 @@ window.LINKART = {
     local: "Xai-Xai, Moçambique",
     instagram: "https://www.instagram.com/dario_carlos_0",
     tiktok: "https://vm.tiktok.com/ZS95StevCKHhr-inaMT/",
-    site: "https://xlinkartx.github.io/123/",
+    site: "https://dariocarlos.vercel.app/",
     cvCount: 4,                          // mude para 60 quando juntar modelo-05.webp ... modelo-60.webp em assets/cvs/
     facebook: ""
   },
   /* Cartões 3D: frente e verso reais */
   cards: [
-    { nome: "linkArt", papel: "Dario Carlos, Designer Gráfico e CEO", frente: "assets/t/c-linkart-frente.webp", verso: "assets/t/c-linkart-verso.webp" },
+    { nome: "linkArt", papel: "Dário Carlos, Designer Gráfico e CEO", frente: "assets/t/c-linkart-frente.webp", verso: "assets/t/c-linkart-verso.webp" },
     { nome: "C.Studio", papel: "Dário Cumaio, CEO", frente: "assets/t/c-cstudio-frente.webp", verso: "assets/t/c-cstudio-verso.webp" },
     { nome: "AutoGui", papel: "Fernando Guilamba, Marketing e Vendas", frente: "assets/t/c-autogui-frente.webp", verso: "assets/t/c-autogui-verso.webp" },
     { nome: "Daniel Vaz", papel: "Daniel Vaz, CEO", frente: "assets/t/c-danielvaz-frente.webp", verso: "assets/t/c-danielvaz-verso.webp" }
