@@ -213,3 +213,9 @@ h2 em{font-style:normal;color:var(--ac)}
 .pin-wrap.pinned .bigcount{font-size:clamp(2rem,4vw,3.2rem)}
 .pin-wrap.pinned .pin-in{padding-top:84px}
 body[data-theme=orange] .brand .lg-claro{filter:brightness(0) invert(1)}
+
+.cards3d:not(.static){height:calc(100vh + (var(--n,4) - 1) * 42vh)}
+/* cartões em formato vertical */
+.card3d{--cw:min(64vw,330px,36vh);aspect-ratio:600/956;margin:calc(var(--cw)*-.797) 0 0 calc(var(--cw)*-.5)}
+.face{border-radius:6%/3.8%}
+.static .scard{width:min(72vw,320px)}

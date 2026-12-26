@@ -21,17 +21,17 @@ const o = (src, l, t, w, r, d, cls) => ({ src, l, t, w, r, d, cls: cls || '' });
 const SC = [
   { // 0 Cartões
     lines: ['CARTÕES QUE', 'FECHAM <em>NEGÓCIO.</em>'], p: 'Cartões de visita com QR code que levam o cliente directo ao teu WhatsApp.', cta: ['Ver cartões', '#cartoes'],
-    objs: [o(I('cartao-linkart-frente.webp'), 6, 10, 66, -9, 14, 'card'), o(I('cartao-linkart-verso.webp'), 36, 50, 56, 8, 26, 'card'),
-      o(I('cartao-cstudio-frente.webp'), 0, 64, 30, -14, 48, 'card'), o(I('cartao-autogui-frente.webp'), 68, 4, 30, 12, 40, 'card'), o('dot', 62, 38, 11, 0, 60), o('ring', 2, 30, 14, 0, 36)] },
+    objs: [o('assets/t/c-linkart-frente.webp', 6, 10, 66, -9, 14, 'card'), o('assets/t/c-linkart-verso.webp', 36, 50, 56, 8, 26, 'card'),
+      o('assets/t/c-cstudio-frente.webp', 0, 64, 30, -14, 48, 'card'), o('assets/t/c-autogui-frente.webp', 68, 4, 30, 12, 40, 'card'), o('dot', 62, 38, 11, 0, 60), o('ring', 2, 30, 14, 0, 36)] },
   { // 1 Cartazes
     lines: ['CARTAZES QUE', 'FAZEM <em>PARAR.</em>'], p: 'Cartazes e flyers prontos a postar e a imprimir.', cta: ['Ver cartazes', '#cartazes'],
-    objs: [o(I('cartaz-yogurt.webp'), 12, 4, 44, -7, 16, 'poster'), o(I('cartaz-jafar.webp'), 46, 20, 40, 8, 30, 'poster'), o('stars', 8, 76, 40, -6, 46), o('dot', 80, 4, 12, 0, 56)] },
+    objs: [o('assets/t/h-malambe.webp', 12, 4, 44, -7, 16, 'poster'), o('assets/t/h-ff.webp', 46, 20, 40, 8, 30, 'poster'), o('stars', 8, 76, 40, -6, 46), o('dot', 80, 4, 12, 0, 56)] },
   { // 2 Logótipos
     lines: ['LOGÓTIPOS', 'QUE <em>FICAM.</em>'], p: 'Um símbolo, cores e letras que tornam a tua marca reconhecível.', cta: ['Ver portefólio', '#portfolio'],
-    objs: [o(I('logo-autogui.webp'), 4, 6, 62, -4, 14), o(I('logo-daniel-vaz.webp'), 38, 46, 56, 3, 24), o('assets/logotipos/jlc.webp', 0, 58, 28, -8, 44, 'tl'), o('assets/logotipos/decisoes.webp', 72, 4, 26, 9, 38, 'tl'), o('ring', 80, 70, 14, 0, 54)] },
+    objs: [o('assets/t/h-autogui.webp', 4, 6, 62, -4, 14), o('assets/t/h-vaz.webp', 38, 46, 56, 3, 24), o('assets/logotipos/jlc.webp', 0, 58, 28, -8, 44, 'tl'), o('assets/t/lg-decisoes-m.webp', 72, 4, 26, 9, 38, 'tl'), o('ring', 80, 70, 14, 0, 54)] },
   { // 3 Dezembro
     lines: ['DEZEMBRO É', 'TEMPO DE <em>LIGAR</em>', 'A TUA MARCA.'], p: 'Logótipos, cartazes, cartões e flyers que ajudam o teu negócio a vender.', cta: ['Pedir o meu cartão', '#dezembro'],
-    objs: [o(I('campanha-dezembro.webp'), 20, 2, 58, 4, 14, 'poster'), o(I('cartao-cstudio-frente.webp'), 0, 62, 36, -12, 40, 'card'), o(I('cartao-linkart-verso.webp'), 62, 70, 36, 10, 30, 'card'), o('dot', 74, 8, 12, 0, 58)] },
+    objs: [o('assets/t/h-natal.webp', 20, 2, 58, 4, 14, 'poster'), o('assets/t/c-cstudio-frente.webp', 0, 62, 36, -12, 40, 'card'), o('assets/t/c-linkart-verso.webp', 62, 70, 36, 10, 30, 'card'), o('dot', 74, 8, 12, 0, 58)] },
   { // 4 Vídeo
     lines: ['DESIGN QUE', 'TAMBÉM <em>SE MEXE.</em>'], p: 'Anúncios curtos, páginas de encomenda e cartões digitais.', cta: ['Ver vídeos', '#video'],
     objs: [o('phone', 32, 0, 36, 0, 12), o('assets/video/anuncio-pizzaria-poster.webp', 4, 40, 26, -10, 40, 'tl vt'), o('assets/video/site-catalogo-whatsapp-poster.webp', 70, 46, 26, 9, 32, 'tl vt'), o('dot', 8, 10, 10, 0, 56)] }
@@ -53,7 +53,7 @@ SC.forEach((s, i) => {
   copy.appendChild(txt);
   const g = document.createElement('div'); g.className = 'sc'; g.dataset.i = i; g.innerHTML = s.objs.map(objHTML).join(''); stage.appendChild(g);
   const b = document.createElement('button'); b.type = 'button'; b.id = 'tb' + i; b.className = 'dk'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'tp' + i);
-  const th = ['assets/recortes/cartao-linkart-frente.webp', 'assets/recortes/cartaz-yogurt.webp', 'assets/recortes/logo-autogui.webp', 'assets/recortes/campanha-dezembro.webp', 'assets/video/cartao-digital-demo-poster.webp'][i];
+  const th = ['assets/t/c-linkart-frente.webp', 'assets/t/h-malambe.webp', 'assets/t/h-autogui.webp', 'assets/t/h-natal.webp', 'assets/video/cartao-digital-demo-poster.webp'][i];
   b.innerHTML = `<img src="${th}" alt="" width="40" height="40" loading="lazy"><span>${s.dock}</span><i class="bar"></i>`;
   b.onclick = () => { lastUser = Date.now(); setScene(i); schedule(); };
   b.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = (cur + (e.key === 'ArrowRight' ? 1 : -1) + SC.length) % SC.length; setScene(n); schedule(); $('#tb' + n).focus(); } });

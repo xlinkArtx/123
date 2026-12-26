@@ -13,43 +13,14 @@ window.LINKART = {
   },
   /* Cartões 3D: frente e verso reais */
   cards: [
-    { nome: "linkArt", papel: "Dario Carlos, Designer Gráfico e CEO", frente: "assets/cartoes/linkart-frente.webp", verso: "assets/cartoes/linkart-verso.webp" },
-    { nome: "C.Studio", papel: "Dário Cumaio, CEO", frente: "assets/cartoes/cstudio-frente.webp", verso: "assets/cartoes/cstudio-verso.webp" },
-    { nome: "AutoGui", papel: "Fernando Guilamba, Marketing e Vendas", frente: "assets/cartoes/autogui-frente.webp", verso: "assets/cartoes/autogui-verso.webp" },
-    { nome: "Daniel Vaz", papel: "Daniel Vaz, CEO", frente: "assets/cartoes/danielvaz-frente.webp", verso: "assets/cartoes/danielvaz-verso.webp" }
+    { nome: "linkArt", papel: "Dario Carlos, Designer Gráfico e CEO", frente: "assets/t/c-linkart-frente.webp", verso: "assets/t/c-linkart-verso.webp" },
+    { nome: "C.Studio", papel: "Dário Cumaio, CEO", frente: "assets/t/c-cstudio-frente.webp", verso: "assets/t/c-cstudio-verso.webp" },
+    { nome: "AutoGui", papel: "Fernando Guilamba, Marketing e Vendas", frente: "assets/t/c-autogui-frente.webp", verso: "assets/t/c-autogui-verso.webp" },
+    { nome: "Daniel Vaz", papel: "Daniel Vaz, CEO", frente: "assets/t/c-danielvaz-frente.webp", verso: "assets/t/c-danielvaz-verso.webp" }
   ],
-  mockupsCartoes: [
-    { t: "Cartão linkArt", s: "assets/cartoes/mockup-linkart.webp" },
-    { t: "Cartão C.Studio", s: "assets/cartoes/mockup-cstudio.webp" },
-    { t: "Cartão AutoGui", s: "assets/cartoes/mockup-autogui.webp" },
-    { t: "Cartão Daniel Vaz", s: "assets/cartoes/mockup-danielvaz.webp" },
-    { t: "Crachá JLC Estaleiro e Serviços", s: "assets/cartoes/cracha-jlc.webp" },
-    { t: "Escaneia. Liga. Fecha negócio.", s: "assets/campanha/v3-escaneia-liga-fecha.webp" }
-  ],
-  /* Exposição de cartazes (carrossel 3D) */
-  posters: [
-    { t: "Shalom Infinity", s: "assets/cartazes/shalom-infinity.webp" },
-    { t: "Jafar Drinks", s: "assets/cartazes/jafar-drinks.webp" },
-    { t: "MobiliArte", s: "assets/cartazes/mobiliarte.webp" },
-    { t: "Aura Azul", s: "assets/cartazes/aura-azul.webp" },
-    { t: "Yogurt da Lara", s: "assets/cartazes/yogurt-da-lara.webp" },
-    { t: "AutoGui, pickup à venda", s: "assets/cartazes/autogui-pickup.webp" },
-    { t: "Bebidas geladas", s: "assets/cartazes/bebidas-geladas.webp" },
-    { t: "Especiarias e temperos", s: "assets/cartazes/especiarias-temperos.webp" },
-    { t: "linkArt, a tua marca merece brilhar", s: "assets/cartazes/linkart-poster.webp" },
-    { t: "linkArt, nova marca, novos clientes", s: "assets/campanha/v4-nova-marca.webp" },
-    { t: "linkArt, Dezembro é tempo de ligar a tua marca", s: "assets/campanha/v3-dezembro-ligar-marca.webp" },
-    { t: "linkArt, o teu cartaz faz parar ou passar?", s: "assets/campanha/cartaz-faz-parar-ou-passar.webp" },
-    { t: "linkArt, não é só cartão", s: "assets/campanha/nao-e-so-cartao.webp" }
-  ],
-  /* Carrossel "Cartaz que vende" (5 slides) */
-  slides: [
-    { t: "Slide 1: o teu cartaz faz parar ou passar?", s: "assets/carrossel/slide-1-faz-parar-ou-passar.webp" },
-    { t: "Slide 2: cartaz fraco, cliente que passa", s: "assets/carrossel/slide-2-cartaz-fraco.webp" },
-    { t: "Slide 3: 3 regras de um cartaz que vende", s: "assets/carrossel/slide-3-tres-regras.webp" },
-    { t: "Slide 4: cartazes que já fizemos", s: "assets/carrossel/slide-4-cartazes-que-ja-fizemos.webp" },
-    { t: "Slide 5: pede já o teu cartaz", s: "assets/carrossel/slide-5-pede-ja.webp" }
-  ],
+  mockupsCartoes: [{"c": "cartoes", "t": "Cartão de visita linkArt", "s": "assets/t/cartao-linkart.webp", "th": "assets/t/cartao-linkart-m.webp"}, {"c": "cartoes", "t": "Cartão de visita C.Studio", "s": "assets/t/cartao-cstudio.webp", "th": "assets/t/cartao-cstudio-m.webp"}, {"c": "cartoes", "t": "Cartão de visita AutoGui", "s": "assets/t/cartao-autogui.webp", "th": "assets/t/cartao-autogui-m.webp"}, {"c": "cartoes", "t": "Cartão de visita Daniel Vaz", "s": "assets/t/cartao-danielvaz.webp", "th": "assets/t/cartao-danielvaz-m.webp"}],
+  posters: [{"c": "cartazes", "t": "Iogurte de malambe", "s": "assets/t/malambe-v.webp", "th": "assets/t/malambe-v-m.webp"}, {"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c4.webp", "th": "assets/t/ff-c4-m.webp"}, {"c": "cartazes", "t": "CCPISE, curso de unhas", "s": "assets/t/ccpise.webp", "th": "assets/t/ccpise-m.webp"}, {"c": "cartazes", "t": "Ferragem Imperial", "s": "assets/t/ferragem3.webp", "th": "assets/t/ferragem3-m.webp"}, {"c": "cartazes", "t": "Um lanche delicioso", "s": "assets/t/lanche.webp", "th": "assets/t/lanche-m.webp"}, {"c": "cartazes", "t": "Cheap Cheap Fashion, vestidos longos", "s": "assets/t/cheap.webp", "th": "assets/t/cheap-m.webp"}, {"c": "cartazes", "t": "Ferragem Imperial", "s": "assets/t/ferragem2.webp", "th": "assets/t/ferragem2-m.webp"}, {"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c7.webp", "th": "assets/t/ff-c7-m.webp"}, {"c": "cartazes", "t": "Ferragem Imperial", "s": "assets/t/ferragem4.webp", "th": "assets/t/ferragem4-m.webp"}, {"c": "social", "t": "linkArt, Feliz Natal", "s": "assets/t/natal.webp", "th": "assets/t/natal-m.webp"}, {"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c6.webp", "th": "assets/t/ff-c6-m.webp"}, {"c": "social", "t": "linkArt, promoção", "s": "assets/t/lk-promo.webp", "th": "assets/t/lk-promo-m.webp"}],
+  slides: [{"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c2.webp", "th": "assets/t/ff-c2-m.webp"}, {"c": "social", "t": "Fast Food, publicação", "s": "assets/t/ff-p2.webp", "th": "assets/t/ff-p2-m.webp"}, {"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c4.webp", "th": "assets/t/ff-c4-m.webp"}, {"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c6.webp", "th": "assets/t/ff-c6-m.webp"}, {"c": "social", "t": "Fast Food, publicação", "s": "assets/t/ff-p3.webp", "th": "assets/t/ff-p3-m.webp"}, {"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c7.webp", "th": "assets/t/ff-c7-m.webp"}, {"c": "social", "t": "Fast Food, publicação", "s": "assets/t/ff-p6.webp", "th": "assets/t/ff-p6-m.webp"}],
   /* Vídeos. cliente: deixar "" se não houver autorização para mostrar o nome */
   videos: [
     { t: "Anúncio para pizzaria", d: "12 segundos para abrir o apetite.", src: "assets/video/anuncio-pizzaria.mp4", poster: "assets/video/anuncio-pizzaria-poster.webp", audio: true, cliente: "" },
@@ -64,61 +35,8 @@ window.LINKART = {
     { id: "dezembro", dock: "Dezembro", bg: "#5A1650", theme: "violet", ac: "#FFB36B" },
     { id: "video", dock: "Vídeo", bg: "#05060A", theme: "dark", ac: "#FF5A12" }
   ],
-  /* Série EmpregaLar (leque sobreposto) */
-  fan: ["motorista","jardineiros","baba","cozinheiras","enfermagem"].map(n => ({ t: "EmpregaLar, " + n, s: "assets/social/empregalar-" + n + ".webp" })),
-  categorias: [
-    { id: "todos", nome: "Tudo" },
-    { id: "cartoes", nome: "Cartões de visita" },
-    { id: "cartazes", nome: "Cartazes" },
-    { id: "social", nome: "Redes sociais" },
-    { id: "convites", nome: "Convites e certificados" },
-    { id: "logotipos", nome: "Logótipos" },
-    { id: "campanhas", nome: "Campanhas" },
-    { id: "video", nome: "Vídeo" }
-  ],
-  portfolio: [
-    ...["linkart:linkArt","cstudio:C.Studio","autogui:AutoGui","danielvaz:Daniel Vaz"].map(x => { const [k,n]=x.split(":"); return { c:"cartoes", t:"Cartão de visita "+n, s:`assets/cartoes/mockup-${k}.webp` }; }),
-    { c:"cartoes", t:"Crachá JLC Estaleiro e Serviços", s:"assets/cartoes/cracha-jlc.webp" },
-    { c:"cartazes", t:"Shalom Infinity", s:"assets/cartazes/shalom-infinity.webp" },
-    { c:"cartazes", t:"Jafar Drinks", s:"assets/cartazes/jafar-drinks.webp" },
-    { c:"cartazes", t:"MobiliArte", s:"assets/cartazes/mobiliarte.webp" },
-    { c:"cartazes", t:"Aura Azul", s:"assets/cartazes/aura-azul.webp" },
-    { c:"cartazes", t:"Yogurt da Lara", s:"assets/cartazes/yogurt-da-lara.webp" },
-    { c:"cartazes", t:"AutoGui, pickup à venda", s:"assets/cartazes/autogui-pickup.webp" },
-    { c:"cartazes", t:"Bebidas geladas", s:"assets/cartazes/bebidas-geladas.webp" },
-    { c:"cartazes", t:"Especiarias e temperos", s:"assets/cartazes/especiarias-temperos.webp" },
-    { c:"cartazes", t:"linkArt, a tua marca merece brilhar", s:"assets/cartazes/linkart-poster.webp" },
-    ...["motorista","jardineiros","baba","cozinheiras","enfermagem","manutencao","nutricionista","secretaria","agentes_servicos"].map(n => ({ c:"social", t:"EmpregaLar, "+n.replace("_"," "), s:`assets/social/empregalar-${n}.webp` })),
-    { c:"social", t:"linkArt, o que faz o teu produto não vender", s:"assets/social/linkart-produto-vender.webp" },
-    { c:"social", t:"linkArt, chama a atenção das pessoas", s:"assets/social/linkart-cartaz-flyer.webp" },
-    { c:"social", t:"linkArt, o teu grande dia começa num convite", s:"assets/social/linkart-convite.webp" },
-    { c:"social", t:"linkArt, a tua marca começa aqui", s:"assets/social/linkart-logotipo.webp" },
-    { c:"convites", t:"Convite de casamento (azul)", s:"assets/convites/convite-casamento-azul.webp" },
-    { c:"convites", t:"Convite de casamento (creme)", s:"assets/convites/convite-casamento-creme.webp" },
-    { c:"convites", t:"Certificado de agradecimento e reconhecimento", s:"assets/convites/certificado-unisave.webp" },
-    { c:"logotipos", t:"Decisões", s:"assets/logotipos/decisoes.webp" },
-    { c:"logotipos", t:"Daniel Vaz", s:"assets/logotipos/daniel-vaz.webp" },
-    { c:"logotipos", t:"linkArt", s:"assets/logotipos/linkart.webp" },
-    { c:"logotipos", t:"AutoGui", s:"assets/logotipos/autogui.webp" },
-    { c:"logotipos", t:"JLC Estaleiro e Serviços", s:"assets/logotipos/jlc.webp" },
-    { c:"logotipos", t:"Sócrates Services", s:"assets/logotipos/socrates-services.webp" },
-    { c:"campanhas", t:"Dezembro é tempo de ligar a tua marca", s:"assets/campanha/dezembro-hello.webp" },
-    { c:"campanhas", t:"Nova marca, novos clientes", s:"assets/campanha/v4-nova-marca.webp" },
-    { c:"campanhas", t:"Escaneia. Liga. Fecha negócio.", s:"assets/campanha/v3-escaneia-liga-fecha.webp" },
-    { c:"campanhas", t:"A tua marca merece brilhar", s:"assets/campanha/v3-marca-merece-brilhar.webp" },
-    { c:"campanhas", t:"Dezembro, grelha de trabalhos", s:"assets/campanha/v3-dezembro-ligar-marca.webp" },
-    { c:"campanhas", t:"O teu cartaz faz parar ou passar?", s:"assets/campanha/cartaz-faz-parar-ou-passar.webp" },
-    { c:"campanhas", t:"Não é só cartão", s:"assets/campanha/nao-e-so-cartao.webp" },
-    ...[["slide-1-faz-parar-ou-passar","Cartaz que vende, 1/5"],["slide-2-cartaz-fraco","Cartaz que vende, 2/5"],["slide-3-tres-regras","Cartaz que vende, 3/5"],["slide-4-cartazes-que-ja-fizemos","Cartaz que vende, 4/5"],["slide-5-pede-ja","Cartaz que vende, 5/5"]].map(x => ({ c:"social", t:x[1], s:`assets/carrossel/${x[0]}.webp` })),
-    { c:"video", t:"Anúncio para pizzaria", s:"assets/video/anuncio-pizzaria-poster.webp", v:"assets/video/anuncio-pizzaria.mp4" },
-    { c:"video", t:"Site-catálogo com encomenda no WhatsApp", s:"assets/video/site-catalogo-whatsapp-poster.webp", v:"assets/video/site-catalogo-whatsapp.mp4" },
-    { c:"video", t:"Cartão digital", s:"assets/video/cartao-digital-demo-poster.webp", v:"assets/video/cartao-digital-demo.mp4" }
-  ],
-  marcas: [
-    { t:"Decisões", s:"assets/logotipos/decisoes.webp" },
-    { t:"Daniel Vaz", s:"assets/logotipos/daniel-vaz.webp" },
-    { t:"AutoGui", s:"assets/logotipos/autogui.webp" },
-    { t:"JLC Estaleiro e Serviços", s:"assets/logotipos/jlc.webp" },
-    { t:"Sócrates Services", s:"assets/logotipos/socrates-services.webp" }
-  ]
+  fan: [{"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc0.webp", "th": "assets/t/jlc0-m.webp"}, {"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc1.webp", "th": "assets/t/jlc1-m.webp"}, {"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc2.webp", "th": "assets/t/jlc2-m.webp"}, {"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc3.webp", "th": "assets/t/jlc3-m.webp"}, {"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc5.webp", "th": "assets/t/jlc5-m.webp"}],
+  categorias: [{"id": "todos", "nome": "Tudo"}, {"id": "cartazes", "nome": "Cartazes e flyers"}, {"id": "social", "nome": "Redes sociais"}, {"id": "convites", "nome": "Convites"}, {"id": "cartoes", "nome": "Cartões de visita"}, {"id": "logotipos", "nome": "Logótipos"}, {"id": "menus", "nome": "Menus"}, {"id": "marca", "nome": "Identidade"}, {"id": "video", "nome": "Vídeo"}],
+  portfolio: [{"c": "cartoes", "t": "Cartão de visita linkArt", "s": "assets/t/cartao-linkart.webp", "th": "assets/t/cartao-linkart-m.webp"}, {"c": "cartoes", "t": "Cartão de visita C.Studio", "s": "assets/t/cartao-cstudio.webp", "th": "assets/t/cartao-cstudio-m.webp"}, {"c": "cartoes", "t": "Cartão de visita AutoGui", "s": "assets/t/cartao-autogui.webp", "th": "assets/t/cartao-autogui-m.webp"}, {"c": "cartoes", "t": "Cartão de visita Daniel Vaz", "s": "assets/t/cartao-danielvaz.webp", "th": "assets/t/cartao-danielvaz-m.webp"}, {"c": "cartazes", "t": "Iogurte de malambe", "s": "assets/t/malambe-v.webp", "th": "assets/t/malambe-v-m.webp"}, {"c": "cartazes", "t": "Iogurte de malambe, horizontal", "s": "assets/t/malambe-h.webp", "th": "assets/t/malambe-h-m.webp"}, {"c": "cartazes", "t": "CCPISE, curso de unhas", "s": "assets/t/ccpise.webp", "th": "assets/t/ccpise-m.webp"}, {"c": "cartazes", "t": "Um lanche delicioso", "s": "assets/t/lanche.webp", "th": "assets/t/lanche-m.webp"}, {"c": "cartazes", "t": "Cheap Cheap Fashion, vestidos longos", "s": "assets/t/cheap.webp", "th": "assets/t/cheap-m.webp"}, {"c": "cartazes", "t": "Ferragem Imperial", "s": "assets/t/ferragem2.webp", "th": "assets/t/ferragem2-m.webp"}, {"c": "cartazes", "t": "Ferragem Imperial", "s": "assets/t/ferragem3.webp", "th": "assets/t/ferragem3-m.webp"}, {"c": "cartazes", "t": "Ferragem Imperial", "s": "assets/t/ferragem4.webp", "th": "assets/t/ferragem4-m.webp"}, {"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c2.webp", "th": "assets/t/ff-c2-m.webp"}, {"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c4.webp", "th": "assets/t/ff-c4-m.webp"}, {"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c6.webp", "th": "assets/t/ff-c6-m.webp"}, {"c": "cartazes", "t": "Fast Food", "s": "assets/t/ff-c7.webp", "th": "assets/t/ff-c7-m.webp"}, {"c": "social", "t": "Fast Food, publicação", "s": "assets/t/ff-p2.webp", "th": "assets/t/ff-p2-m.webp"}, {"c": "social", "t": "Fast Food, publicação", "s": "assets/t/ff-p3.webp", "th": "assets/t/ff-p3-m.webp"}, {"c": "social", "t": "Fast Food, publicação", "s": "assets/t/ff-p6.webp", "th": "assets/t/ff-p6-m.webp"}, {"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc0.webp", "th": "assets/t/jlc0-m.webp"}, {"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc1.webp", "th": "assets/t/jlc1-m.webp"}, {"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc2.webp", "th": "assets/t/jlc2-m.webp"}, {"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc3.webp", "th": "assets/t/jlc3-m.webp"}, {"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc4.webp", "th": "assets/t/jlc4-m.webp"}, {"c": "social", "t": "JLC, água potável", "s": "assets/t/jlc5.webp", "th": "assets/t/jlc5-m.webp"}, {"c": "social", "t": "Kidz, brevemente", "s": "assets/t/kidz3.webp", "th": "assets/t/kidz3-m.webp"}, {"c": "social", "t": "Kidz, brevemente", "s": "assets/t/kidz4.webp", "th": "assets/t/kidz4-m.webp"}, {"c": "social", "t": "Kidz, brevemente", "s": "assets/t/kidz6.webp", "th": "assets/t/kidz6-m.webp"}, {"c": "social", "t": "linkArt, promoção", "s": "assets/t/lk-promo.webp", "th": "assets/t/lk-promo-m.webp"}, {"c": "social", "t": "linkArt, o teu cartão fala por ti", "s": "assets/t/lk-cartao.webp", "th": "assets/t/lk-cartao-m.webp"}, {"c": "social", "t": "linkArt, Feliz Natal", "s": "assets/t/natal.webp", "th": "assets/t/natal-m.webp"}, {"c": "menus", "t": "Menu Xis", "s": "assets/t/menu-xis.webp", "th": "assets/t/menu-xis-m.webp"}, {"c": "menus", "t": "Menu Burgers", "s": "assets/t/menu-burgers.webp", "th": "assets/t/menu-burgers-m.webp"}, {"c": "menus", "t": "Menu Xis, apresentação", "s": "assets/t/menu-post.webp", "th": "assets/t/menu-post-m.webp"}, {"c": "convites", "t": "Convite de casamento", "s": "assets/t/casamento.webp", "th": "assets/t/casamento-m.webp"}, {"c": "convites", "t": "Convite azul com envelope", "s": "assets/t/env-azul.webp", "th": "assets/t/env-azul-m.webp"}, {"c": "convites", "t": "Convite rosa com envelope", "s": "assets/t/env-rosa.webp", "th": "assets/t/env-rosa-m.webp"}, {"c": "convites", "t": "Convite floral com envelope", "s": "assets/t/env-flores.webp", "th": "assets/t/env-flores-m.webp"}, {"c": "convites", "t": "Convite de aniversário, Shelsea", "s": "assets/t/conv-05.webp", "th": "assets/t/conv-05-m.webp"}, {"c": "convites", "t": "Convite de aniversário, Kiara", "s": "assets/t/conv-06.webp", "th": "assets/t/conv-06-m.webp"}, {"c": "convites", "t": "Convite de aniversário, Hélder", "s": "assets/t/conv-07.webp", "th": "assets/t/conv-07-m.webp"}, {"c": "convites", "t": "Convite de aniversário, Stélio", "s": "assets/t/conv-08.webp", "th": "assets/t/conv-08-m.webp"}, {"c": "convites", "t": "Convite de aniversário, Nilza", "s": "assets/t/conv-09.webp", "th": "assets/t/conv-09-m.webp"}, {"c": "convites", "t": "Convite de aniversário, Lurdes", "s": "assets/t/conv-10.webp", "th": "assets/t/conv-10-m.webp"}, {"c": "marca", "t": "Fast Food, caixa", "s": "assets/t/ff-caixa.webp", "th": "assets/t/ff-caixa-m.webp"}, {"c": "marca", "t": "Fast Food, copo", "s": "assets/t/ff-copo.webp", "th": "assets/t/ff-copo-m.webp"}, {"c": "marca", "t": "Fast Food, avental", "s": "assets/t/ff-avental.webp", "th": "assets/t/ff-avental-m.webp"}, {"c": "marca", "t": "Fast Food, boné", "s": "assets/t/ff-bone.webp", "th": "assets/t/ff-bone-m.webp"}, {"c": "marca", "t": "Fast Food, padrão", "s": "assets/t/ff-padrao.webp", "th": "assets/t/ff-padrao-m.webp"}, {"c": "logotipos", "t": "Decisões", "s": "assets/t/lg-decisoes.webp", "th": "assets/t/lg-decisoes-m.webp"}, {"c": "logotipos", "t": "Daniel Vaz", "s": "assets/t/lg-vaz.webp", "th": "assets/t/lg-vaz-m.webp"}, {"c": "logotipos", "t": "AutoGui", "s": "assets/t/lg-autogui.webp", "th": "assets/t/lg-autogui-m.webp"}, {"c": "logotipos", "t": "Kidz", "s": "assets/t/lg-kidz.webp", "th": "assets/t/lg-kidz-m.webp"}, {"c": "logotipos", "t": "Salmon & Furos", "s": "assets/t/lg-salmon.webp", "th": "assets/t/lg-salmon-m.webp"}, {"c": "logotipos", "t": "Setarcos", "s": "assets/t/lg-setarcos.webp", "th": "assets/t/lg-setarcos-m.webp"}, {"c": "video", "t": "Anúncio para pizzaria", "s": "assets/video/anuncio-pizzaria-poster.webp", "v": "assets/video/anuncio-pizzaria.mp4"}, {"c": "video", "t": "Site-catálogo no WhatsApp", "s": "assets/video/site-catalogo-whatsapp-poster.webp", "v": "assets/video/site-catalogo-whatsapp.mp4"}, {"c": "video", "t": "Cartão digital", "s": "assets/video/cartao-digital-demo-poster.webp", "v": "assets/video/cartao-digital-demo.mp4"}],
+  marcas: [{"t": "Decisões", "s": "assets/t/lg-decisoes-m.webp"}, {"t": "Daniel Vaz", "s": "assets/t/lg-vaz-m.webp"}, {"t": "AutoGui", "s": "assets/t/lg-autogui-m.webp"}, {"t": "Kidz", "s": "assets/t/lg-kidz-m.webp"}, {"t": "Salmon & Furos", "s": "assets/t/lg-salmon-m.webp"}, {"t": "Setarcos", "s": "assets/t/lg-setarcos-m.webp"}, {"t": "JLC Estaleiro e Serviços", "s": "assets/logotipos/jlc.webp"}]
 };
