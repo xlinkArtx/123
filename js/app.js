@@ -9,7 +9,7 @@ let cat,n;const press=(box,b)=>[...box.children].forEach(x=>x.setAttribute('aria
 const draw=()=>{const l=D.portfolio.filter(x=>x.c===cat);$('#grid').replaceChildren(...l.slice(0,n).map(x=>fig(x.t,x.th,x.s)));$('#more').hidden=n>=l.length};
 const pick=id=>{cat=id;n=6;press($('#filters'),$(`[data-c="${id}"]`));draw()};
 cats.forEach(([id,t])=>{const b=el('button',t);b.dataset.c=id;b.onclick=()=>pick(id);$('#filters').append(b)});pick('cartazes');$('#more').onclick=()=>{n+=6;draw()};
-[['cartazes','Cartazes e flyers','Anuncia e vende','ccpise','lanche'],['social','Redes sociais','Publica com estilo','kidz4','jlc0'],['logotipos','Logótipos','Sê reconhecido','lg-kidz','lg-autogui'],['cartoes','Cartões com QR','Um toque e ligam-te','cartao-cstudio','cartao-autogui'],['convites','Convites','Festas e casamentos','conv-06','casamento'],['menus','Menus','Abre o apetite','menu-burgers','menu-xis']].forEach(([id,t,d,x,y],i)=>{const b=el('button',`<b>${t}</b><small>${d}</small><img src="assets/t/${id==='cartoes'?'c-cstudio-frente':x+'-m'}.webp" alt="" loading="lazy"><img src="assets/t/${id==='cartoes'?'c-autogui-frente':y+'-m'}.webp" alt="" loading="lazy">`);b.className='t'+i;b.onclick=()=>{pick(id);$('#portfolio').scrollIntoView()};$('#svc').append(b)});
+[['cartazes','Cartazes e flyers','Anuncia e vende',['ferragem3-m','malambe-v-m']],['social','Redes sociais','Publica com estilo',['kidz4-m','jlc0-m']],['logotipos','Logótipos','Sê reconhecido',['lg-kidz-m','lg-autogui-m','lg-decisoes-m','lg-setarcos-m']],['cartoes','Cartões com QR','Um toque e ligam-te',['c-cstudio-frente','c-autogui-frente']],['convites','Convites','Festas e casamentos',['conv-05-m','casamento-m']],['menus','Menus','Abre o apetite',['menu-burgers-m','menu-xis-m']]].forEach(([id,t,d,l],i)=>{const b=el('button',`<b>${t}</b><small>${d}</small>`+l.map(x=>`<img src="assets/t/${x}.webp" alt="" loading="lazy">`).join(''));b.className='t'+i+(id==='logotipos'?' logos':'');b.onclick=()=>{pick(id);$('#portfolio').scrollIntoView()};$('#svc').append(b)});
 const card=$('#card');card.onclick=()=>{card.classList.add('stop');card.classList.toggle('turn')};
 const show=(c,b)=>{$('#cf').src=c.frente;$('#cb').src=c.verso;$('#cf').alt=c.nome+', frente';$('#cb').alt=c.nome+', verso';card.classList.remove('stop','turn');press($('#who'),b)};
 D.cards.forEach((c,i)=>{const b=el('button',c.nome);b.onclick=()=>show(c,b);$('#who').append(b);if(!i)show(c,b)});
@@ -17,4 +17,16 @@ D.videos.forEach(v=>$('#vids').append(el('div',`<video controls playsinline prel
 for(let i=1;i<=4;i++)$('#cvg').append(fig('Modelo 0'+i,`assets/t/cv${i}.webp`,`assets/cvs/modelo-0${i}.webp`));
 $('#links').innerHTML=`<li><a href="${wa('Gostaria de pedir um orçamento.')}" target="_blank" rel="noopener">WhatsApp: ${C.whatsappLabel}</a></li><li><a href="mailto:${C.email}">${C.email}</a></li><li><a href="${C.instagram}" target="_blank" rel="noopener">Instagram</a></li><li><a href="${C.tiktok}" target="_blank" rel="noopener">TikTok</a></li>`;
 $('#quote').onsubmit=e=>{e.preventDefault();const f=e.target;open(wa(`Sou ${f.nome.value}. Preciso de: ${f.s.value}. ${f.m.value}`),'_blank')};
+// linha que liga os elementos e se desenha com o scroll
+const main=$('main'),NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.id='thread';svg.setAttribute('aria-hidden','true');main.prepend(svg);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let path,len=0,table=[],dots=[];
+const paint=()=>{if(!path)return;const lim=still?1e9:innerHeight*.75-main.getBoundingClientRect().top;let l=0;for(const [s,y] of table){if(y>lim)break;l=s}path.style.strokeDashoffset=len-l;dots.forEach(([c,y])=>c.style.opacity=y<=lim?1:0)};
+const build=()=>{const W=main.clientWidth,H=main.offsetHeight,top=main.getBoundingClientRect().top;svg.setAttribute('width',W);svg.setAttribute('height',H);
+const pts=[...main.querySelectorAll('h2,.svc,.filters,#grid,.stage,#who,.vids,#cvg,.steps,#quote')].map(e=>e.getBoundingClientRect()).filter(r=>r.height).map((r,i)=>[i%2?W-11:11,r.top-top+Math.min(r.height/2,260)]).sort((a,b)=>a[1]-b[1]);
+let d='';pts.forEach(([x,y],i)=>{if(!i){d=`M${x} ${y}`;return}const [px,py]=pts[i-1],m=(py+y)/2;d+=` C${px} ${m} ${x} ${m} ${x} ${y}`});
+svg.innerHTML=`<path d="${d}"/>`;path=svg.firstChild;len=path.getTotalLength();path.style.strokeDasharray=len;
+dots=pts.map(([x,y])=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',6);svg.append(c);return[c,y]});
+table=[];for(let s=0;s<=len;s+=20)table.push([s,path.getPointAtLength(s).y]);table.push([len,H]);paint()};
+let wait;new ResizeObserver(()=>{clearTimeout(wait);wait=setTimeout(build,200)}).observe(main);
+let tick;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;paint()})},{passive:true});
 })();

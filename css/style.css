@@ -5,7 +5,7 @@ h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.15}h1{fo
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:8px 20px;background:var(--navy)}
 header img{display:block;height:46px;width:auto}nav{display:flex;gap:22px}nav a{color:#fff;text-decoration:none;font-weight:700}
 #menu{display:none;background:none;border:1px solid #ffffff66;color:#fff;border-radius:8px;padding:8px 16px;font:700 1rem 'DM Sans',sans-serif}
-section{padding:52px 20px;content-visibility:auto;contain-intrinsic-size:auto 700px}.w{max-width:1000px;margin:auto}.w>p,.two p{margin-bottom:22px;max-width:60ch}
+section{padding:52px 20px;}.w{max-width:1000px;margin:auto}.w>p,.two p{margin-bottom:22px;max-width:60ch}
 .dark{background:var(--navy);color:#fff}.soft{background:var(--soft)}
 .btn{display:inline-block;background:var(--or);color:#fff;border:2px solid var(--or);border-radius:10px;padding:13px 22px;font:700 1rem 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
 .alt{background:none;border-color:#fff}.line{display:block;margin:22px auto 0;background:none;color:var(--ink);border-color:var(--ink)}
@@ -38,3 +38,9 @@ dialog{margin:auto;border:0;border-radius:12px;padding:10px;max-width:94vw;text-
 .svc button{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:8px;height:auto}
 .svc b,.svc small{grid-column:1/-1}
 .svc img,.svc img+img{position:static;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:bottom;align-self:end;margin-top:14px;border:0;border-radius:0;box-shadow:none;transform:none}
+/* linha de ligação */
+main{position:relative}#thread{position:absolute;top:0;left:0;z-index:1;pointer-events:none;overflow:hidden}
+#thread path{fill:none;stroke:#7cc4ff;stroke-width:3.5;stroke-linecap:round}#thread circle{fill:#7cc4ff;transition:opacity .3s}
+main .w{position:relative;z-index:2}
+.svc .logos{grid-template-rows:auto auto 1fr auto}
+.svc .logos img{aspect-ratio:1;background:#fff;border-radius:8px;padding:5px;object-position:center;margin-top:8px;align-self:end}
