@@ -34,3 +34,7 @@ dialog{margin:auto;border:0;border-radius:12px;padding:10px;max-width:94vw;text-
 @media(max-width:700px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--navy)}nav.open{display:flex}nav a{padding:14px 20px;border-top:1px solid #ffffff22}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card3d{animation:none}}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 20px #0007}footer{padding-bottom:90px}
+/* serviços: imagens lado a lado, sem borda */
+.svc button{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:8px;height:auto}
+.svc b,.svc small{grid-column:1/-1}
+.svc img,.svc img+img{position:static;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:bottom;align-self:end;margin-top:14px;border:0;border-radius:0;box-shadow:none;transform:none}
